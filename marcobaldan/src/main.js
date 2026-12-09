@@ -224,6 +224,7 @@
   const mm = gsap.matchMedia();
   if (!reduce) {
     mm.add('(min-width: 901px)', () => {
+      $('.dive').classList.add('dive--overlap');
       const tl = gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: '+=70%', pin: true, scrub: .6, anticipatePin: 1, } });
       tl.to(waveState, { level: 1, ease: 'power1.in', duration: 1 }, 0)
         .fromTo('.hero__veil', { opacity: 0 }, { opacity: 1, ease: 'none', duration: .14 }, .86)
@@ -237,7 +238,7 @@
         .to('.chip--c', { y: -260, ease: 'none', duration: 1 }, 0)
         .to('.hero__arch', { borderRadius: '60px 60px 32px 32px', ease: 'none', duration: 1 }, 0)
         .to('.hero__role', { y: -60, ease: 'none', duration: .6 }, 0);
-      return () => { waveState.level = 0; };
+      return () => { waveState.level = 0; $('.dive').classList.remove('dive--overlap'); };
     });
     mm.add('(max-width: 900px)', () => {
       gsap.to(waveState, { level: .05, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
