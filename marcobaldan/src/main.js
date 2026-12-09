@@ -521,12 +521,6 @@
       });
     }
 
-    // recensioni: il binario si inclina con la velocità dello scroll
-    const tr = $('.reviews__track');
-    if (tr && lenis) {
-      const skew = gsap.quickTo(tr, 'skewX', { duration: .5, ease: 'power3' });
-      lenis.on('scroll', e => skew(clamp(-e.velocity * .25, -6, 6)));
-    }
 
     // bollicine più veloci quando si scorre
     if (lenis) lenis.on('scroll', e => { window.__bubbleBoost = Math.min(6, Math.abs(e.velocity) * .15); });
