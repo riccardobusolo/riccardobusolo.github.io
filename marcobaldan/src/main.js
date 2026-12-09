@@ -282,28 +282,40 @@
   });
   if (reduce) { tl.style.setProperty('--tl', '100%'); $$('li', tl).forEach(li => li.classList.add('is-on')); }
 
-  /* ---------- aree: anteprima che segue il cursore ---------- */
-  const prev = $('.areas__preview');
-  if (fine && prev) {
-    const pics = Object.fromEntries($$('picture', prev).map(p => [p.dataset.key, p]));
-    let px = 0, py = 0, tx = 0, ty = 0, active = false, vel = 0;
+  /* ---------- aree: riquadro fisso che cambia foto ---------- */
+  const media = $('.areas__media');
+  if (media) {
+    const frame = $('.areas__frame', media);
+    const pics = Object.fromEntries($$('picture', frame).map(p => [p.dataset.key, p]));
+    const rows = $$('.areas__list li');
+    let current = null;
+    const setActive = li => {
+      if (!li || li === current) return;
+      current = li;
+      rows.forEach(r => r.classList.toggle('is-active', r === li));
+      const next = pics[li.dataset.img];
+      $$('picture', frame).forEach(p => { p.classList.remove('is-prev'); if (p.classList.contains('is-on') && p !== next) { p.classList.remove('is-on'); p.classList.add('is-prev'); } });
+      next && next.classList.add('is-on');
+    };
+    setActive(rows[0]);
+    // le foto si caricano tutte quando ci si avvicina alla sezione, così il cambio è immediato
+    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { $$('img', frame).forEach(i => { i.loading = 'eager'; i.decode && i.decode().catch(() => {}); }); o.disconnect(); } }, { rootMargin: '900px 0px' }).observe(media);
+    // con lo scroll: la voce al centro dello schermo
+    rows.forEach(li => ScrollTrigger.create({ trigger: li, start: 'top 58%', end: 'bottom 58%', onToggle: s => { if (s.isActive && !hovering) setActive(li); } }));
+    // con il mouse: la voce sotto il puntatore
+    let hovering = false;
     const list = $('.areas__list');
-    list.addEventListener('pointerenter', () => { active = true; prev.classList.add('is-on'); });
-    list.addEventListener('pointerleave', () => { active = false; prev.classList.remove('is-on'); });
-    list.addEventListener('pointermove', e => { tx = e.clientX + 170; ty = e.clientY; });
-    $$('li', list).forEach(li => li.addEventListener('pointerenter', () => {
-      Object.values(pics).forEach(p => p.classList.toggle('is-on', p === pics[li.dataset.img]));
-    }));
-    gsap.ticker.add(() => {
-      if (!active && !prev.classList.contains('is-on')) return;
-      const pw = prev.offsetWidth, ph = prev.offsetHeight;
-      const gx = (tx - 170) + 170 + pw / 2 > innerWidth - 16 ? tx - 340 : tx;
-      const gy = clamp(ty, ph / 2 + 80, innerHeight - ph / 2 - 16);
-      const nx = lerp(px, gx, .14), ny = lerp(py, gy, .14);
-      vel = lerp(vel, (nx - px) * .35, .2);
-      px = nx; py = ny;
-      prev.style.transform = `translate3d(${px}px,${py}px,0) translate(-50%,-50%) rotate(${clamp(vel, -8, 8)}deg) scale(${prev.classList.contains('is-on') ? 1 : .85})`;
-    });
+    rows.forEach(li => li.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hovering = true; setActive(li); } }));
+    list.addEventListener('pointerleave', () => { hovering = false; });
+    addEventListener('wheel', () => { hovering = false; }, { passive: true });
+    // profondità: il riquadro si inclina verso il mouse, la foto scivola al contrario
+    if (fine && !reduce) {
+      gsap.set(frame, { transformPerspective: 1000 });
+      const rx = gsap.quickTo(frame, 'rotationX', { duration: .9, ease: 'power3' }), ry = gsap.quickTo(frame, 'rotationY', { duration: .9, ease: 'power3' });
+      const sx = gsap.quickTo(frame, '--sx', { duration: .9, ease: 'power3' }), sy = gsap.quickTo(frame, '--sy', { duration: .9, ease: 'power3' });
+      $('.areas').addEventListener('pointermove', e => { const r = frame.getBoundingClientRect(), nx = clamp((e.clientX - (r.left + r.width / 2)) / innerWidth, -.5, .5), ny = clamp((e.clientY - (r.top + r.height / 2)) / innerHeight, -.5, .5); ry(nx * 12); rx(-ny * 10); sx(-nx * 40); sy(-ny * 30); });
+      $('.areas').addEventListener('pointerleave', () => { rx(0); ry(0); sx(0); sy(0); });
+    }
   }
   if (!reduce) gsap.from('.areas__list li', { opacity: 0, y: 30, stagger: .05, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: '.areas__list', start: 'top 82%' } });
 
