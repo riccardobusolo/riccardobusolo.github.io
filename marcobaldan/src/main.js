@@ -310,13 +310,14 @@
   }
   if (!reduce) gsap.from('.areas__list li', { opacity: 0, y: 30, stagger: .05, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: '.areas__list', start: 'top 82%' } });
 
-  /* ---------- approccio orizzontale ---------- */
-  if (!reduce) mm.add('(min-width: 901px)', () => {
-    const track = $('.approach__track');
-    const dist = () => track.scrollWidth - innerWidth;
-    const tween = gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '.approach', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: .8, invalidateOnRefresh: true, anticipatePin: 1 } });
-    $$('.panel__media img').forEach(img => gsap.fromTo(img, { xPercent: -4 }, { xPercent: 4, ease: 'none', scrollTrigger: { trigger: img.closest('.panel'), containerAnimation: tween, start: 'left right', end: 'right left', scrub: true } }));
-  });
+  /* ---------- approccio: foto in profondità ---------- */
+  if (!reduce) {
+    $$('.panel__media img').forEach(img => gsap.fromTo(img, { yPercent: -11 }, { yPercent: 11, ease: 'none', scrollTrigger: { trigger: img.closest('.panel__media'), start: 'top bottom', end: 'bottom top', scrub: true } }));
+    mm.add('(min-width: 901px)', () => {
+      const speeds = [40, 120, 70];
+      $$('.panel').forEach((p, i) => gsap.fromTo(p, { y: speeds[i] }, { y: -speeds[i], ease: 'none', scrollTrigger: { trigger: '.approach__track', start: 'top bottom', end: 'bottom top', scrub: true } }));
+    });
+  }
 
   /* ---------- percorso ---------- */
   const draw = $('.journey__draw');
