@@ -478,9 +478,12 @@
     }
 
     // entrate coordinate: prima il titolo, poi il resto della sezione
-    const entr = '.section__sub, .about__text, .about__albo, .timeline li, .calc__form > *, .calc__details, .calc__note, .calc__result .btn, .faq details, .info li, .map, .form > *, .step > div, .footer > *';
+    const entr = '.section__sub, .about__text, .about__albo, .timeline li, .calc__form > *, .calc__details, .calc__note, .calc__result .btn, .faq details, .info li, .map, .form > *, .step > div';
     gsap.set(entr, { opacity: 0, y: 36 });
-    ScrollTrigger.batch(entr, { start: 'top 90%', once: true, onEnter: els => gsap.to(els, { opacity: 1, y: 0, duration: 1, ease: 'expo.out', stagger: .07, overwrite: true }) });
+    let queue = [], qt = null;
+    const flush = () => { gsap.to(queue, { opacity: 1, y: 0, duration: 1, ease: 'expo.out', stagger: .07, overwrite: true }); queue = []; qt = null; };
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); queue.push(e.target); if (!qt) qt = requestAnimationFrame(flush); } }), { rootMargin: '0px 0px -6% 0px' });
+    $$(entr).forEach(el => io.observe(el));
 
     // goccia che percorre la linea del percorso
     const drop = $('.journey__drop'), path = $('.journey__draw'), svg = $('.journey__line');
