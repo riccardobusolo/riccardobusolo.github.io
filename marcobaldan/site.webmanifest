@@ -1,0 +1,13 @@
+{
+  "name": "Dr. Marco Baldan · Biologo Nutrizionista",
+  "short_name": "Dr. Baldan",
+  "start_url": "./",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#f2f8fc",
+  "theme_color": "#223268",
+  "icons": [
+    {"src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png"},
+    {"src": "favicon.svg", "sizes": "any", "type": "image/svg+xml"}
+  ]
+}
