@@ -215,7 +215,12 @@
         .to('.hero__portrait', { y: -70, scale: .94, ease: 'none', duration: .9 }, 0)
         .to('.hero__arch img', { yPercent: -6, ease: 'none', duration: 1 }, 0)
         .to('.hero__mono', { yPercent: -18, opacity: .3, ease: 'none', duration: 1 }, 0)
-        .to('.hero__scroll', { opacity: 0, duration: .15 }, 0);
+        .to('.hero__scroll', { opacity: 0, duration: .15 }, 0)
+        .to('.chip--a', { y: -190, ease: 'none', duration: 1 }, 0)
+        .to('.chip--b', { y: -90, ease: 'none', duration: 1 }, 0)
+        .to('.chip--c', { y: -260, ease: 'none', duration: 1 }, 0)
+        .to('.hero__arch', { borderRadius: '60px 60px 32px 32px', ease: 'none', duration: 1 }, 0)
+        .to('.hero__role', { y: -60, ease: 'none', duration: .6 }, 0);
       return () => { waveState.level = 0; };
     });
     mm.add('(max-width: 900px)', () => {
@@ -248,10 +253,11 @@
     rs(); new ResizeObserver(rs).observe(bc);
     new IntersectionObserver(([e]) => { on = e.isIntersecting; }).observe(bc);
     gsap.ticker.add((t, dt) => {
+      window.__bubbleBoost = (window.__bubbleBoost || 0) * .94;
       if (!on) return;
       ctx.clearRect(0, 0, w, h);
       B.forEach(b => {
-        b.y -= b.v * dt / 1000; if (b.y < -.05) { b.y = 1.05; b.x = Math.random(); }
+        b.y -= b.v * (1 + (window.__bubbleBoost || 0)) * dt / 1000; if (b.y < -.05) { b.y = 1.05; b.x = Math.random(); }
         const x = (b.x + Math.sin(t * .8 + b.p) * .006) * w, y = b.y * h;
         ctx.beginPath(); ctx.arc(x, y, b.r, 0, Math.PI * 2);
         ctx.strokeStyle = 'rgba(160,220,240,.45)'; ctx.lineWidth = 1; ctx.stroke();
@@ -369,7 +375,7 @@
     track.innerHTML += track.innerHTML.replace(/<figure class="review"/g, '<figure class="review" aria-hidden="true"');
     let x = 0, paused = false, dragging = false, startX = 0, startPos = 0, half = track.scrollWidth / 2;
     new ResizeObserver(() => { half = track.scrollWidth / 2; }).observe(track);
-    const set = () => { if (x <= -half) x += half; if (x > 0) x -= half; track.style.transform = `translate3d(${x}px,0,0)`; };
+    const set = () => { if (x <= -half) x += half; if (x > 0) x -= half; gsap.set(track, { x }); };
     rail.addEventListener('pointerenter', () => paused = true);
     rail.addEventListener('pointerleave', () => { paused = false; dragging = false; });
     rail.addEventListener('focusin', () => paused = true);
@@ -453,6 +459,68 @@
 
   /* ---------- contatti: onda che sale ---------- */
   if (!reduce) gsap.from('.contact__head > *', { y: 40, opacity: 0, stagger: .1, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: '.contact', start: 'top 75%' } });
+
+
+  /* ================= PARALLAX E MOVIMENTO AGGIUNTIVI ================= */
+  if (!reduce) {
+    // onde nell'immersione a velocità diverse + citazione che fluttua
+    gsap.fromTo('.dive__layer--a', { yPercent: 60, xPercent: -3 }, { yPercent: -120, xPercent: 3, ease: 'none', scrollTrigger: { trigger: '.dive', start: 'top bottom', end: 'bottom top', scrub: true } });
+    gsap.fromTo('.dive__layer--b', { yPercent: 140, xPercent: 3 }, { yPercent: -220, xPercent: -3, ease: 'none', scrollTrigger: { trigger: '.dive', start: 'top bottom', end: 'bottom top', scrub: true } });
+    gsap.fromTo('.dive__quote', { y: 60 }, { y: -60, ease: 'none', scrollTrigger: { trigger: '.dive', start: 'top bottom', end: 'bottom top', scrub: true } });
+
+    // banda: la finestra si apre, l'immagine scorre più lenta, il testo più veloce
+    const band = $('.band');
+    if (band) {
+      gsap.fromTo('.band__frame', { '--bi': isDesktop() ? '7%' : '4%', '--br': '28px' }, { '--bi': '0%', '--br': '0px', ease: 'none', scrollTrigger: { trigger: band, start: 'top 85%', end: 'center 45%', scrub: true } });
+      gsap.fromTo('.band__frame img', { yPercent: -9, scale: 1.12 }, { yPercent: 9, scale: 1, ease: 'none', scrollTrigger: { trigger: band, start: 'top bottom', end: 'bottom top', scrub: true } });
+      $$('.band__text span').forEach((s, i) => gsap.fromTo(s, { yPercent: 70 + i * 40, opacity: 0 }, { yPercent: -20 - i * 25, opacity: 1, ease: 'none', scrollTrigger: { trigger: band, start: 'top 75%', end: 'bottom 30%', scrub: true } }));
+    }
+
+    // entrate coordinate: prima il titolo, poi il resto della sezione
+    const entr = '.section__sub, .about__text, .about__albo, .timeline li, .calc__form > *, .calc__details, .calc__note, .calc__result .btn, .faq details, .info li, .map, .form > *, .step > div, .footer > *';
+    gsap.set(entr, { opacity: 0, y: 36 });
+    ScrollTrigger.batch(entr, { start: 'top 90%', once: true, onEnter: els => gsap.to(els, { opacity: 1, y: 0, duration: 1, ease: 'expo.out', stagger: .07, overwrite: true }) });
+
+    // chi sono: testo e formazione a velocità diverse
+    mm.add('(min-width: 901px)', () => {
+      gsap.fromTo('.about__intro', { y: 40 }, { y: -40, ease: 'none', scrollTrigger: { trigger: '.about', start: 'top bottom', end: 'bottom top', scrub: true } });
+      gsap.fromTo('.timeline', { y: 110 }, { y: -70, ease: 'none', scrollTrigger: { trigger: '.about', start: 'top bottom', end: 'bottom top', scrub: true } });
+      // aree: i titoli scivolano leggermente in base allo scroll, alternati
+      $$('.areas__list h3').forEach((t, i) => gsap.fromTo(t, { x: i % 2 ? 26 : -26 }, { x: 0, ease: 'none', scrollTrigger: { trigger: t, start: 'top bottom', end: 'top 55%', scrub: true } }));
+      // calcolatore: il cerchio galleggia e ruota appena
+      gsap.fromTo('.gauge', { y: 70, rotate: -4 }, { y: -50, rotate: 3, ease: 'none', scrollTrigger: { trigger: '.calc', start: 'top bottom', end: 'bottom top', scrub: true } });
+      // numeri del percorso che salgono più lenti del testo
+      $$('.step__n').forEach(n => gsap.fromTo(n, { y: 50 }, { y: -30, ease: 'none', scrollTrigger: { trigger: n.closest('.step'), start: 'top bottom', end: 'bottom top', scrub: true } }));
+      // contatti: onda e mappa a profondità diverse
+      gsap.fromTo('.contact__wave', { yPercent: -60 }, { yPercent: -99, ease: 'none', scrollTrigger: { trigger: '.contact', start: 'top bottom', end: 'top 40%', scrub: true } });
+      gsap.fromTo('.map__art', { yPercent: 8, scale: 1.1 }, { yPercent: -8, scale: 1.1, ease: 'none', scrollTrigger: { trigger: '.map', start: 'top bottom', end: 'bottom top', scrub: true } });
+      // titoli grandi: leggero scivolamento orizzontale
+      $$('.section__head .h2').forEach(t => gsap.fromTo(t, { x: -30 }, { x: 0, ease: 'none', scrollTrigger: { trigger: t, start: 'top bottom', end: 'top 50%', scrub: true } }));
+    });
+
+    // goccia che percorre la linea del percorso
+    const drop = $('.journey__drop'), path = $('.journey__draw'), svg = $('.journey__line');
+    if (drop && path) {
+      const L = path.getTotalLength();
+      ScrollTrigger.create({
+        trigger: '.journey__body', start: 'top 65%', end: 'bottom 70%', scrub: .6,
+        onUpdate: s => {
+          const pt = path.getPointAtLength(L * s.progress), r = svg.getBoundingClientRect(), b = $('.journey__body').getBoundingClientRect();
+          drop.style.transform = `translate3d(${r.left - b.left + pt.x / 120 * r.width}px,${r.top - b.top + pt.y / 1000 * r.height}px,0)`;
+        }
+      });
+    }
+
+    // recensioni: il binario si inclina con la velocità dello scroll
+    const tr = $('.reviews__track');
+    if (tr && lenis) {
+      const skew = gsap.quickTo(tr, 'skewX', { duration: .5, ease: 'power3' });
+      lenis.on('scroll', e => skew(clamp(-e.velocity * .25, -6, 6)));
+    }
+
+    // bollicine più veloci quando si scorre
+    if (lenis) lenis.on('scroll', e => { window.__bubbleBoost = Math.min(6, Math.abs(e.velocity) * .15); });
+  }
 
   addEventListener('load', () => ScrollTrigger.refresh());
 })();

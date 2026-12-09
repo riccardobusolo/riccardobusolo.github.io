@@ -385,3 +385,31 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border:0;border-radiu
   .hero__actions{margin-top:1.4rem}
   .hero__portrait{width:min(100%,50vh)}
 }
+
+/* ---------- banda parallax ---------- */
+.band{position:relative;padding:clamp(1rem,3vw,2rem) 0 clamp(5rem,9vw,8rem);background:#fff;overflow:hidden}
+.band__frame{position:relative;height:clamp(380px,78vh,760px);margin-inline:auto;overflow:hidden;clip-path:inset(0 var(--bi,7%) round var(--br,28px));will-change:clip-path}
+.band__frame picture,.band__frame img{position:absolute;inset:-14% 0;width:100%;height:128%;object-fit:cover}
+.band__frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(19,35,63,.05) 15%,rgba(19,35,63,.72) 100%)}
+.band__text{position:absolute;left:var(--pad);bottom:clamp(2rem,6vw,4.5rem);z-index:1;margin:0;display:grid;font-family:var(--display);font-weight:800;color:#fff;font-size:clamp(2.6rem,1.6rem + 5vw,6.4rem);line-height:.95;letter-spacing:-.045em;text-shadow:0 4px 40px rgba(19,35,63,.45)}
+.band__text span{display:block;will-change:transform}
+
+/* ---------- livelli d'onda nell'immersione ---------- */
+.dive__layer{position:absolute;left:-5%;width:110%;height:clamp(90px,14vw,200px);pointer-events:none;will-change:transform}
+.dive__layer path{fill:#1d4a78}
+.dive__layer--a{top:38%;opacity:.35}
+.dive__layer--b{top:58%;opacity:.25}
+.dive__layer--b path{fill:#2d5481}
+.dive__quote{z-index:1}
+
+/* ---------- goccia del percorso ---------- */
+.journey__body{position:relative}
+.journey__drop{position:absolute;left:0;top:0;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--pool);box-shadow:0 0 0 6px rgba(0,143,208,.16),0 0 0 14px rgba(0,143,208,.07);z-index:2;pointer-events:none;will-change:transform}
+
+/* ---------- dettagli ---------- */
+.panel__media img{transition:scale .9s var(--ease)}
+@media (hover:hover){.panel:hover .panel__media img{scale:1.04}}
+.areas__list li::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--pool);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
+@media (hover:hover){.areas__list li:hover::after{transform:scaleX(1)}}
+@media (max-width:900px){.band__frame{height:60vh}.journey__drop{width:14px;height:14px;margin:-7px 0 0 -7px}}
+@media (prefers-reduced-motion:reduce){.band__frame{clip-path:none}.journey__drop{display:none}}
