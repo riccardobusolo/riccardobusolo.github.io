@@ -282,42 +282,45 @@
   });
   if (reduce) { tl.style.setProperty('--tl', '100%'); $$('li', tl).forEach(li => li.classList.add('is-on')); }
 
-  /* ---------- aree: riquadro fisso che cambia foto ---------- */
-  const media = $('.areas__media');
-  if (media) {
-    const frame = $('.areas__frame', media);
+  /* ---------- aree: foto che segue il mouse nella corsia tra le colonne ---------- */
+  const board = $('.areas__board');
+  if (board && fine) {
+    const list = $('.areas__list', board), prev = $('.areas__preview', board), frame = $('.areas__frame', prev);
     const pics = Object.fromEntries($$('picture', frame).map(p => [p.dataset.key, p]));
-    const rows = $$('.areas__list li');
-    let current = null;
+    const rows = $$('li', list);
+    let lastX = -1, lastY = -1, inside = false, active = null, y = 0, ty = 0, vy = 0, shown = false;
+    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { $$('img', frame).forEach(i => { i.loading = 'eager'; }); o.disconnect(); } }, { rootMargin: '900px 0px' }).observe(board);
+    const laneX = () => { const a = rows[0].getBoundingClientRect(), c = rows[6] ? rows[6].getBoundingClientRect() : a, br = board.getBoundingClientRect(); return (a.right + c.left) / 2 - br.left; };
     const setActive = li => {
-      if (!li || li === current) return;
-      current = li;
+      if (li === active) return;
+      active = li;
+      list.classList.toggle('is-hovering', !!li);
       rows.forEach(r => r.classList.toggle('is-active', r === li));
-      const next = pics[li.dataset.img];
-      $$('picture', frame).forEach(p => { p.classList.remove('is-prev'); if (p.classList.contains('is-on') && p !== next) { p.classList.remove('is-on'); p.classList.add('is-prev'); } });
-      next && next.classList.add('is-on');
+      if (li) Object.values(pics).forEach(p => p.classList.toggle('is-on', p === pics[li.dataset.img]));
     };
-    setActive(rows[0]);
-    // le foto si caricano tutte quando ci si avvicina alla sezione, così il cambio è immediato
-    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { $$('img', frame).forEach(i => { i.loading = 'eager'; i.decode && i.decode().catch(() => {}); }); o.disconnect(); } }, { rootMargin: '900px 0px' }).observe(media);
-    // con lo scroll: la voce al centro dello schermo
-    rows.forEach(li => ScrollTrigger.create({ trigger: li, start: 'top 58%', end: 'bottom 58%', onToggle: s => { if (s.isActive && !hovering) setActive(li); } }));
-    // con il mouse: la voce sotto il puntatore
-    let hovering = false;
-    const list = $('.areas__list');
-    rows.forEach(li => li.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hovering = true; setActive(li); } }));
-    list.addEventListener('pointerleave', () => { hovering = false; });
-    addEventListener('wheel', () => { hovering = false; }, { passive: true });
-    // profondità: il riquadro si inclina verso il mouse, la foto scivola al contrario
-    if (fine && !reduce) {
-      gsap.set(frame, { transformPerspective: 1000 });
-      const rx = gsap.quickTo(frame, 'rotationX', { duration: .9, ease: 'power3' }), ry = gsap.quickTo(frame, 'rotationY', { duration: .9, ease: 'power3' });
-      const sx = gsap.quickTo(frame, '--sx', { duration: .9, ease: 'power3' }), sy = gsap.quickTo(frame, '--sy', { duration: .9, ease: 'power3' });
-      $('.areas').addEventListener('pointermove', e => { const r = frame.getBoundingClientRect(), nx = clamp((e.clientX - (r.left + r.width / 2)) / innerWidth, -.5, .5), ny = clamp((e.clientY - (r.top + r.height / 2)) / innerHeight, -.5, .5); ry(nx * 12); rx(-ny * 10); sx(-nx * 40); sy(-ny * 30); });
-      $('.areas').addEventListener('pointerleave', () => { rx(0); ry(0); sx(0); sy(0); });
-    }
+    const probe = () => {
+      if (lastX < 0) return;
+      const el = document.elementFromPoint(lastX, lastY);
+      const li = el && el.closest && el.closest('.areas__list li');
+      const br = board.getBoundingClientRect();
+      inside = !!li;
+      if (li) { setActive(li); ty = lastY - br.top; }
+      else setActive(null);
+    };
+    board.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; lastX = e.clientX; lastY = e.clientY; probe(); });
+    board.addEventListener('pointerleave', () => { lastX = -1; inside = false; setActive(null); });
+    if (lenis) lenis.on('scroll', () => { if (lastX >= 0) probe(); }); else addEventListener('scroll', () => { if (lastX >= 0) probe(); }, { passive: true });
+    gsap.ticker.add(() => {
+      if (!inside && !shown) return;
+      const h = prev.offsetHeight, bh = board.offsetHeight;
+      const target = clamp(ty, h / 2, bh - h / 2);
+      if (!shown) { y = target; }
+      const ny = lerp(y, target, .12); vy = lerp(vy, ny - y, .2); y = ny;
+      prev.style.transform = `translate3d(${laneX()}px,${y}px,0) translate(-50%,-50%) rotate(${clamp(vy * .35, -5, 5)}deg)`;
+      if (inside !== shown) { shown = inside; prev.classList.toggle('is-on', inside); }
+    });
   }
-  if (!reduce) gsap.from('.areas__list li', { opacity: 0, y: 30, stagger: .05, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: '.areas__list', start: 'top 82%' } });
+  if (!reduce) gsap.fromTo('.areas__list li', { opacity: 0, y: 30 }, { opacity: 1, y: 0, stagger: .05, duration: .9, ease: 'power3.out', clearProps: 'opacity,transform', scrollTrigger: { trigger: '.areas__list', start: 'top 82%' } });
 
   /* ---------- approccio: foto in profondità ---------- */
   if (!reduce) {
@@ -328,10 +331,11 @@
   const draw = $('.journey__draw');
   if (draw) {
     const len = draw.getTotalLength();
+    const stepsEls = $$('.step');
+    const setSteps = p => stepsEls.forEach((s, i) => s.classList.toggle('is-on', p >= (i + .35) / stepsEls.length));
     draw.style.strokeDasharray = len; draw.style.strokeDashoffset = reduce ? 0 : len;
-    if (!reduce) gsap.to(draw, { strokeDashoffset: 0, ease: 'none', scrollTrigger: { trigger: '.journey__body', start: 'top 65%', end: 'bottom 70%', scrub: .6 } });
-    $$('.step').forEach(s => ScrollTrigger.create({ trigger: s, start: 'top 62%', onEnter: () => s.classList.add('is-on'), onLeaveBack: () => s.classList.remove('is-on') }));
-    if (reduce) $$('.step').forEach(s => s.classList.add('is-on'));
+    if (reduce) setSteps(1);
+    else gsap.to(draw, { strokeDashoffset: 0, ease: 'none', scrollTrigger: { trigger: '.journey__body', start: 'top 80%', end: 'bottom 55%', scrub: .6, onUpdate: s => setSteps(s.progress) } });
   }
 
   /* ---------- calcolatore ---------- */
@@ -508,15 +512,13 @@
     if (drop && path) {
       const L = path.getTotalLength();
       ScrollTrigger.create({
-        trigger: '.journey__body', start: 'top 65%', end: 'bottom 70%', scrub: .6,
+        trigger: '.journey__body', start: 'top 80%', end: 'bottom 55%', scrub: .6,
         onUpdate: s => {
           const pt = path.getPointAtLength(L * s.progress), r = svg.getBoundingClientRect(), b = $('.journey__body').getBoundingClientRect();
-          drop.style.transform = `translate3d(${r.left - b.left + pt.x / 120 * r.width}px,${r.top - b.top + pt.y / 1000 * r.height}px,0)`;
+          drop.style.transform = `translate3d(${r.left - b.left + pt.x / 1000 * r.width}px,${r.top - b.top + pt.y / 120 * r.height}px,0)`;
         }
       });
     }
-
-
   }
 
   /* ================= PARALLAX LEGATI AL MOUSE ================= */
@@ -529,7 +531,7 @@
       ['.about__mono', -70, -46], ['.timeline', 16, 10], ['.about__intro', -8, -5],
       ['.band__frame picture', -34, -22], ['.band__text', 26, 16],
       ['.section__head .h2', 10, 6],
-      ['.step__n', 24, 14], ['.journey__line', -10, 0],
+      ['.step__n', 18, 10],
       ['.map__art', -26, -18], ['.map__pin', 12, 8],
       ['.areas__list h3', 10, 0]
     ].flatMap(([sel, dx, dy]) => $$(sel).map(el => {
