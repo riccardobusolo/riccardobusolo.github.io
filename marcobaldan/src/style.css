@@ -577,3 +577,12 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border:0;border-radiu
 }
 
 @media (min-width:901px){.areas__layout,.areas__list li{align-content:start}}
+
+/* ---------- pagina più corta + fix mobile ---------- */
+.hero{background:radial-gradient(120% 90% at 80% 10%,#fff 0%,var(--mist) 55%,#e6f1fa 100%)}
+.hero + .about,.about{padding-top:clamp(3rem,7vh,5rem)}
+.contact__wave{transform:translateY(calc(-100% + 3px))}
+@media (max-width:900px){
+  .chip--a{left:-10%;top:auto;bottom:9%}
+  .chip--b{right:-12%;top:58%}
+}

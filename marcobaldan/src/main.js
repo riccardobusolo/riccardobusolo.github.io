@@ -80,13 +80,10 @@
   ScrollTrigger.create({ trigger: '.contact', start: 'top 85%', end: 'bottom top', onToggle: s => $('.fab').classList.toggle('is-away', s.isActive) });
 
   const darkEls = ['.dive', '.contact'].map(s => $(s)).filter(Boolean);
-  const heroEl = $('.hero');
   const navTone = () => {
     const y = nav.offsetHeight / 2;
     const overDark = darkEls.some(el => { const r = el.getBoundingClientRect(); return r.top <= y && r.bottom > y; });
-    const hr = heroEl.getBoundingClientRect();
-    const overTide = hr.top <= y && hr.bottom > y && waveState.level > .62;
-    nav.classList.toggle('is-dark', overDark || overTide);
+    nav.classList.toggle('is-dark', overDark);
   };
   gsap.ticker.add(navTone);
 
@@ -194,11 +191,11 @@
 
   const heroCanvas = $('.waves');
   const heroWaves = Waves(heroCanvas, [
-    { off: -.055, amp: 16, f1: .8, f2: 2.1, s1: .35, s2: .22, grad: [[0, '#2d5481'], [1, '#99b1c9']] },
-    { off: -.022, amp: 14, f1: 1.1, f2: 2.6, s1: .45, s2: .3, color: '#1d4a78', alpha: .9 },
-    { off: 0, amp: 12, f1: .9, f2: 1.7, s1: .3, s2: .4, color: '#13233f' }
+    { off: -.045, amp: 14, f1: .8, f2: 2.1, s1: .35, s2: .22, grad: [[0, '#2d5481'], [1, '#99b1c9']] },
+    { off: -.018, amp: 12, f1: 1.1, f2: 2.6, s1: .45, s2: .3, color: '#dceaf6', alpha: .9 },
+    { off: 0, amp: 11, f1: .9, f2: 1.7, s1: .3, s2: .4, color: '#ffffff' }
   ], {
-    state: () => ({ y: off => lerp(innerWidth > 900 ? .9 : .94, -.12, waveState.level) + off * (1 - waveState.level * .6), mx: waveState.mx, energy: waveState.energy }),
+    state: () => ({ y: off => lerp(innerWidth > 900 ? .9 : .94, .55, waveState.level) + off, mx: waveState.mx, energy: waveState.energy }),
     ampScale: w => clamp(w / 1200, .55, 1.1)
   });
   if (reduce) heroWaves.draw(0);
@@ -224,21 +221,15 @@
   const mm = gsap.matchMedia();
   if (!reduce) {
     mm.add('(min-width: 901px)', () => {
-      $('.dive').classList.add('dive--overlap');
-      const tl = gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: '+=70%', pin: true, scrub: .6, anticipatePin: 1, } });
-      tl.to(waveState, { level: 1, ease: 'power1.in', duration: 1 }, 0)
-        .fromTo('.hero__veil', { opacity: 0 }, { opacity: 1, ease: 'none', duration: .14 }, .86)
-        .to('.hero__text', { y: -120, opacity: 0, ease: 'power1.in', duration: .65 }, .1)
-        .to('.hero__portrait', { y: -70, scale: .94, ease: 'none', duration: .9 }, 0)
-        .to('.hero__arch img', { yPercent: -6, ease: 'none', duration: 1 }, 0)
-        .to('.hero__mono', { yPercent: -18, opacity: .3, ease: 'none', duration: 1 }, 0)
-        .to('.hero__scroll', { opacity: 0, duration: .15 }, 0)
-        .to('.chip--a', { y: -190, ease: 'none', duration: 1 }, 0)
-        .to('.chip--b', { y: -90, ease: 'none', duration: 1 }, 0)
-        .to('.chip--c', { y: -260, ease: 'none', duration: 1 }, 0)
-        .to('.hero__arch', { borderRadius: '60px 60px 32px 32px', ease: 'none', duration: 1 }, 0)
-        .to('.hero__role', { y: -60, ease: 'none', duration: .6 }, 0);
-      return () => { waveState.level = 0; $('.dive').classList.remove('dive--overlap'); };
+      const st = { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: .6 };
+      gsap.to(waveState, { level: .55, ease: 'none', scrollTrigger: st });
+      gsap.to('.hero__text', { y: -90, opacity: .2, ease: 'none', scrollTrigger: st });
+      gsap.to('.hero__portrait', { y: -50, ease: 'none', scrollTrigger: st });
+      gsap.to('.chip--a', { y: -120, ease: 'none', scrollTrigger: st });
+      gsap.to('.chip--b', { y: -60, ease: 'none', scrollTrigger: st });
+      gsap.to('.chip--c', { y: -170, ease: 'none', scrollTrigger: st });
+      gsap.to('.hero__mono', { yPercent: -14, ease: 'none', scrollTrigger: st });
+      return () => { waveState.level = 0; };
     });
     mm.add('(max-width: 900px)', () => {
       gsap.to(waveState, { level: .05, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
