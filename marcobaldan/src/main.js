@@ -101,16 +101,6 @@
   });
   addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
 
-  /* ---------- cursore ---------- */
-  if (fine && !reduce) {
-    doc.classList.add('has-cursor');
-    const c = $('.cursor');
-    let mx = -100, my = -100, cx = -100, cy = -100;
-    addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; }, { passive: true });
-    gsap.ticker.add(() => { cx = lerp(cx, mx, .22); cy = lerp(cy, my, .22); c.style.transform = `translate3d(${cx}px,${cy}px,0)`; });
-    document.addEventListener('pointerover', e => c.classList.toggle('is-hover', !!e.target.closest('a,button,summary,label,input,select,textarea,.reviews__rail')));
-  }
-
   /* ---------- bottoni magnetici ---------- */
   if (fine && !reduce) $$('.magnetic').forEach(b => {
     const qx = gsap.quickTo(b, 'x', { duration: .6, ease: 'elastic.out(1,.45)' });
@@ -319,8 +309,7 @@
     const track = $('.approach__track');
     const dist = () => track.scrollWidth - innerWidth;
     const tween = gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '.approach', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: .8, invalidateOnRefresh: true, anticipatePin: 1 } });
-    $$('.panel__media img').forEach(img => gsap.fromTo(img, { xPercent: -6 }, { xPercent: 6, ease: 'none', scrollTrigger: { trigger: img.closest('.panel'), containerAnimation: tween, start: 'left right', end: 'right left', scrub: true } }));
-    $$('.panel__body').forEach(b => gsap.from(b, { y: 40, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: b, containerAnimation: tween, start: 'left 85%' } }));
+    $$('.panel__media img').forEach(img => gsap.fromTo(img, { xPercent: -4 }, { xPercent: 4, ease: 'none', scrollTrigger: { trigger: img.closest('.panel'), containerAnimation: tween, start: 'left right', end: 'right left', scrub: true } }));
   });
 
   /* ---------- percorso ---------- */
@@ -461,12 +450,6 @@
     f.src = CONFIG.mapsEmbed; f.title = 'Mappa: Via Torino 1B, Padova'; f.loading = 'lazy'; f.referrerPolicy = 'no-referrer-when-downgrade';
     m.innerHTML = ''; m.appendChild(f);
   });
-
-  /* ---------- contatti: alone che segue il cursore ---------- */
-  if (fine && !reduce) {
-    const ct = $('.contact');
-    ct.addEventListener('pointermove', e => { const r = ct.getBoundingClientRect(); ct.style.setProperty('--gx', (e.clientX - r.left) + 'px'); ct.style.setProperty('--gy', (e.clientY - r.top) + 'px'); });
-  }
 
   /* ---------- contatti: onda che sale ---------- */
   if (!reduce) gsap.from('.contact__head > *', { y: 40, opacity: 0, stagger: .1, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: '.contact', start: 'top 75%' } });
