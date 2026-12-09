@@ -255,31 +255,8 @@
     if (!reduce) {
       const ws = $$('.w', q);
       gsap.to(ws, { opacity: 1, stagger: .5, ease: 'none', scrollTrigger: { trigger: '.dive__quote', start: 'top bottom', end: 'bottom 55%', scrub: .5 } });
-      gsap.fromTo('.dive__bg', { yPercent: -8 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: '.dive', start: 'top bottom', end: 'bottom top', scrub: true } });
       gsap.fromTo('.dive__shore', { yPercent: 30 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: '.dive__shore', start: 'top bottom', end: 'bottom bottom', scrub: true } });
     }
-  }
-
-  /* bollicine */
-  const bc = $('.bubbles');
-  if (bc && !reduce) {
-    const ctx = bc.getContext('2d');
-    let w, h, on = false;
-    const B = Array.from({ length: 46 }, () => ({ x: Math.random(), y: Math.random(), r: .6 + Math.random() * 2.6, v: .02 + Math.random() * .05, p: Math.random() * 6 }));
-    const rs = () => { const d = Math.min(devicePixelRatio || 1, 1.5); w = bc.clientWidth; h = bc.clientHeight; bc.width = w * d; bc.height = h * d; ctx.setTransform(d, 0, 0, d, 0, 0); };
-    rs(); new ResizeObserver(rs).observe(bc);
-    new IntersectionObserver(([e]) => { on = e.isIntersecting; }).observe(bc);
-    gsap.ticker.add((t, dt) => {
-      window.__bubbleBoost = (window.__bubbleBoost || 0) * .94;
-      if (!on) return;
-      ctx.clearRect(0, 0, w, h);
-      B.forEach(b => {
-        b.y -= b.v * (1 + (window.__bubbleBoost || 0)) * dt / 1000; if (b.y < -.05) { b.y = 1.05; b.x = Math.random(); }
-        const x = (b.x + Math.sin(t * .8 + b.p) * .006) * w, y = b.y * h;
-        ctx.beginPath(); ctx.arc(x, y, b.r, 0, Math.PI * 2);
-        ctx.strokeStyle = 'rgba(160,220,240,.45)'; ctx.lineWidth = 1; ctx.stroke();
-      });
-    });
   }
 
   /* ---------- titoli che emergono ---------- */
@@ -528,8 +505,6 @@
     }
 
 
-    // bollicine più veloci quando si scorre
-    if (lenis) lenis.on('scroll', e => { window.__bubbleBoost = Math.min(6, Math.abs(e.velocity) * .15); });
   }
 
   /* ================= PARALLAX LEGATI AL MOUSE ================= */
@@ -538,7 +513,7 @@
     addEventListener('pointermove', e => { P.tx = e.clientX / innerWidth - .5; P.ty = e.clientY / innerHeight - .5; }, { passive: true });
     // [selettore, profondità x, profondità y]: valori negativi = il livello va nel verso opposto (sembra più lontano)
     const layers = [
-      ['.dive__quote', 22, 14], ['.dive__layer--a', -60, -18], ['.dive__layer--b', 90, 26], ['.dive__bg', -36, -24],
+      ['.dive__quote', 22, 14], ['.dive__layer--a', -60, -18], ['.dive__layer--b', 90, 26], ['.dive__glow span:first-child', -90, -60], ['.dive__glow span:last-child', 110, 70],
       ['.about__mono', -70, -46], ['.timeline', 16, 10], ['.about__intro', -8, -5],
       ['.band__frame picture', -34, -22], ['.band__text', 26, 16],
       ['.section__head .h2', 10, 6],

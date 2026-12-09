@@ -472,3 +472,13 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border:0;border-radiu
 .dive--overlap{margin-top:-62vh;padding-top:calc(62vh - 9rem)}
 .dive{background:linear-gradient(180deg,var(--abyss) 0%,var(--abyss) 30%,#16325a 65%,#1d4a78 100%)}
 .dive__bg{-webkit-mask-image:linear-gradient(180deg,transparent 0,transparent 14%,rgba(0,0,0,.25) 26%,#000 46%,#000 74%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,transparent 14%,rgba(0,0,0,.25) 26%,#000 46%,#000 74%,transparent 100%)}
+
+/* ---------- immersione senza acqua: aloni di luce ---------- */
+.dive__glow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.dive__glow span{position:absolute;border-radius:50%;will-change:transform}
+.dive__glow span:first-child{width:52vw;height:52vw;left:-12vw;top:18%;background:radial-gradient(circle closest-side,rgba(0,143,208,.30),rgba(0,143,208,.10) 55%,transparent 100%)}
+.dive__glow span:last-child{width:40vw;height:40vw;right:-8vw;top:42%;background:radial-gradient(circle closest-side,rgba(119,207,223,.18),rgba(119,207,223,.06) 55%,transparent 100%)}
+.dive__layer--a,.dive__layer--b{z-index:0}
+
+.dive{padding-bottom:clamp(8rem,13vw,11rem)}
+.dive__layer{max-width:none;left:-8%;width:116%}
