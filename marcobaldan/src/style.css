@@ -586,3 +586,4 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border:0;border-radiu
   .chip--a{left:-10%;top:auto;bottom:9%}
   .chip--b{right:-12%;top:58%}
 }
+@media (max-width:900px){.hero{padding-bottom:84px}}
