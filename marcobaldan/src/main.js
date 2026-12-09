@@ -79,6 +79,10 @@
     ScrollTrigger.create({ trigger: sec, start: 'top 55%', end: 'bottom 55%', onToggle: s => a.classList.toggle('is-active', s.isActive) });
   });
 
+  let darkCount = 0;
+  ['.dive', '.contact'].forEach(sel => ScrollTrigger.create({ trigger: sel, start: 'top 36px', end: 'bottom 36px', onToggle: s => { darkCount += s.isActive ? 1 : -1; nav.classList.toggle('is-dark', darkCount > 0); } }));
+  ScrollTrigger.create({ trigger: '.contact', start: 'top 85%', end: 'bottom top', onToggle: s => $('.fab').classList.toggle('is-away', s.isActive) });
+
   /* ---------- menu mobile ---------- */
   const burger = $('.nav__burger'), menu = $('#menu');
   function closeMenu() {
@@ -302,7 +306,10 @@
     }));
     gsap.ticker.add(() => {
       if (!active && !prev.classList.contains('is-on')) return;
-      const nx = lerp(px, tx, .14), ny = lerp(py, ty, .14);
+      const pw = prev.offsetWidth, ph = prev.offsetHeight;
+      const gx = (tx - 170) + 170 + pw / 2 > innerWidth - 16 ? tx - 340 : tx;
+      const gy = clamp(ty, ph / 2 + 80, innerHeight - ph / 2 - 16);
+      const nx = lerp(px, gx, .14), ny = lerp(py, gy, .14);
       vel = lerp(vel, (nx - px) * .35, .2);
       px = nx; py = ny;
       prev.style.transform = `translate3d(${px}px,${py}px,0) translate(-50%,-50%) rotate(${clamp(vel, -8, 8)}deg) scale(${prev.classList.contains('is-on') ? 1 : .85})`;
@@ -313,10 +320,6 @@
   /* ---------- approccio: foto in profondità ---------- */
   if (!reduce) {
     $$('.panel__media img').forEach(img => gsap.fromTo(img, { yPercent: -11 }, { yPercent: 11, ease: 'none', scrollTrigger: { trigger: img.closest('.panel__media'), start: 'top bottom', end: 'bottom top', scrub: true } }));
-    mm.add('(min-width: 901px)', () => {
-      const speeds = [40, 120, 70];
-      $$('.panel').forEach((p, i) => gsap.fromTo(p, { y: speeds[i] }, { y: -speeds[i], ease: 'none', scrollTrigger: { trigger: '.approach__track', start: 'top bottom', end: 'bottom top', scrub: true } }));
-    });
   }
 
   /* ---------- percorso ---------- */
@@ -342,11 +345,12 @@
   const out = { tdee: $('#tdee'), bmr: $('#bmr'), pal: $('#palV'), palText: $('#palText') };
   const shown = { v: 2600 };
   const gauge = { level: .5 };
+  const gaugeMouse = { mx: .5 };
   const gaugeCanvas = $('.gauge__water');
   const gaugeWaves = Waves(gaugeCanvas, [
     { off: -.035, amp: 6, f1: 1.2, f2: 2.4, s1: .9, s2: .6, color: '#cfeaf6', alpha: .9 },
     { off: 0, amp: 5, f1: 1, f2: 2, s1: .7, s2: .8, grad: [[0, '#a8dcf2'], [1, '#86c3e8']] }
-  ], { state: () => ({ y: off => lerp(.92, .12, gauge.level) + off, mx: .5, energy: 0 }) });
+  ], { state: () => ({ y: off => lerp(.92, .12, gauge.level) + off, mx: gaugeMouse.mx, energy: 0 }) });
   if (reduce) gaugeWaves.draw(0); else gsap.ticker.add((t, dt) => gaugeWaves.draw(dt / 1000));
 
   function calc() {
@@ -464,10 +468,6 @@
 
   /* ================= PARALLAX E MOVIMENTO AGGIUNTIVI ================= */
   if (!reduce) {
-    // onde nell'immersione a velocità diverse + citazione che fluttua
-    gsap.fromTo('.dive__layer--a', { yPercent: 60, xPercent: -3 }, { yPercent: -120, xPercent: 3, ease: 'none', scrollTrigger: { trigger: '.dive', start: 'top bottom', end: 'bottom top', scrub: true } });
-    gsap.fromTo('.dive__layer--b', { yPercent: 140, xPercent: 3 }, { yPercent: -220, xPercent: -3, ease: 'none', scrollTrigger: { trigger: '.dive', start: 'top bottom', end: 'bottom top', scrub: true } });
-    gsap.fromTo('.dive__quote', { y: 60 }, { y: -60, ease: 'none', scrollTrigger: { trigger: '.dive', start: 'top bottom', end: 'bottom top', scrub: true } });
 
     // banda: la finestra si apre, l'immagine scorre più lenta, il testo più veloce
     const band = $('.band');
@@ -481,23 +481,6 @@
     const entr = '.section__sub, .about__text, .about__albo, .timeline li, .calc__form > *, .calc__details, .calc__note, .calc__result .btn, .faq details, .info li, .map, .form > *, .step > div, .footer > *';
     gsap.set(entr, { opacity: 0, y: 36 });
     ScrollTrigger.batch(entr, { start: 'top 90%', once: true, onEnter: els => gsap.to(els, { opacity: 1, y: 0, duration: 1, ease: 'expo.out', stagger: .07, overwrite: true }) });
-
-    // chi sono: testo e formazione a velocità diverse
-    mm.add('(min-width: 901px)', () => {
-      gsap.fromTo('.about__intro', { y: 40 }, { y: -40, ease: 'none', scrollTrigger: { trigger: '.about', start: 'top bottom', end: 'bottom top', scrub: true } });
-      gsap.fromTo('.timeline', { y: 110 }, { y: -70, ease: 'none', scrollTrigger: { trigger: '.about', start: 'top bottom', end: 'bottom top', scrub: true } });
-      // aree: i titoli scivolano leggermente in base allo scroll, alternati
-      $$('.areas__list h3').forEach((t, i) => gsap.fromTo(t, { x: i % 2 ? 26 : -26 }, { x: 0, ease: 'none', scrollTrigger: { trigger: t, start: 'top bottom', end: 'top 55%', scrub: true } }));
-      // calcolatore: il cerchio galleggia e ruota appena
-      gsap.fromTo('.gauge', { y: 70, rotate: -4 }, { y: -50, rotate: 3, ease: 'none', scrollTrigger: { trigger: '.calc', start: 'top bottom', end: 'bottom top', scrub: true } });
-      // numeri del percorso che salgono più lenti del testo
-      $$('.step__n').forEach(n => gsap.fromTo(n, { y: 50 }, { y: -30, ease: 'none', scrollTrigger: { trigger: n.closest('.step'), start: 'top bottom', end: 'bottom top', scrub: true } }));
-      // contatti: onda e mappa a profondità diverse
-      gsap.fromTo('.contact__wave', { yPercent: -60 }, { yPercent: -99, ease: 'none', scrollTrigger: { trigger: '.contact', start: 'top bottom', end: 'top 40%', scrub: true } });
-      gsap.fromTo('.map__art', { yPercent: 8, scale: 1.1 }, { yPercent: -8, scale: 1.1, ease: 'none', scrollTrigger: { trigger: '.map', start: 'top bottom', end: 'bottom top', scrub: true } });
-      // titoli grandi: leggero scivolamento orizzontale
-      $$('.section__head .h2').forEach(t => gsap.fromTo(t, { x: -30 }, { x: 0, ease: 'none', scrollTrigger: { trigger: t, start: 'top bottom', end: 'top 50%', scrub: true } }));
-    });
 
     // goccia che percorre la linea del percorso
     const drop = $('.journey__drop'), path = $('.journey__draw'), svg = $('.journey__line');
@@ -521,6 +504,57 @@
 
     // bollicine più veloci quando si scorre
     if (lenis) lenis.on('scroll', e => { window.__bubbleBoost = Math.min(6, Math.abs(e.velocity) * .15); });
+  }
+
+  /* ================= PARALLAX LEGATI AL MOUSE ================= */
+  if (fine && !reduce) {
+    const P = { x: 0, y: 0, tx: 0, ty: 0 };
+    addEventListener('pointermove', e => { P.tx = e.clientX / innerWidth - .5; P.ty = e.clientY / innerHeight - .5; }, { passive: true });
+    // [selettore, profondità x, profondità y]: valori negativi = il livello va nel verso opposto (sembra più lontano)
+    const layers = [
+      ['.dive__quote', 22, 14], ['.dive__layer--a', -60, -18], ['.dive__layer--b', 90, 26], ['.dive__bg', -36, -24],
+      ['.about__mono', -70, -46], ['.timeline', 16, 10], ['.about__intro', -8, -5],
+      ['.band__frame picture', -34, -22], ['.band__text', 26, 16],
+      ['.section__head .h2', 10, 6],
+      ['.step__n', 24, 14], ['.journey__line', -10, 0],
+      ['.map__art', -26, -18], ['.map__pin', 12, 8],
+      ['.areas__list h3', 10, 0]
+    ].flatMap(([sel, dx, dy]) => $$(sel).map(el => {
+      const L = { el, dx, dy, on: false, x: gsap.quickTo(el, 'x', { duration: 1.1, ease: 'power3' }), y: gsap.quickTo(el, 'y', { duration: 1.1, ease: 'power3' }) };
+      new IntersectionObserver(([e]) => { L.on = e.isIntersecting; }, { rootMargin: '80px' }).observe(el);
+      return L;
+    }));
+    gsap.ticker.add(() => {
+      P.x = lerp(P.x, P.tx, .08); P.y = lerp(P.y, P.ty, .08);
+      for (const L of layers) if (L.on) { L.x(P.x * L.dx); L.y(P.y * L.dy); }
+    });
+
+    // foto dell'approccio: la scheda si inclina verso il mouse e la foto scivola al contrario, come se fosse più in profondità
+    $$('.panel__media').forEach(m => {
+      const img = $('img', m);
+      gsap.set(m, { transformPerspective: 900 });
+      const rx = gsap.quickTo(m, 'rotationX', { duration: .8, ease: 'power3' }), ry = gsap.quickTo(m, 'rotationY', { duration: .8, ease: 'power3' });
+      const ix = gsap.quickTo(img, 'x', { duration: .9, ease: 'power3' }), iy = gsap.quickTo(img, 'y', { duration: .9, ease: 'power3' });
+      m.addEventListener('pointermove', e => { const r = m.getBoundingClientRect(), nx = (e.clientX - r.left) / r.width - .5, ny = (e.clientY - r.top) / r.height - .5; ry(nx * 9); rx(-ny * 7); ix(-nx * 34); iy(-ny * 28); });
+      m.addEventListener('pointerleave', () => { rx(0); ry(0); ix(0); iy(0); });
+    });
+
+    // cerchio del calcolatore: si inclina e l'acqua oscilla verso il mouse
+    const g = $('.gauge');
+    if (g) {
+      gsap.set(g, { transformPerspective: 800 });
+      const rx = gsap.quickTo(g, 'rotationX', { duration: .9, ease: 'power3' }), ry = gsap.quickTo(g, 'rotationY', { duration: .9, ease: 'power3' });
+      $('.calc').addEventListener('pointermove', e => { const r = g.getBoundingClientRect(), nx = clamp((e.clientX - (r.left + r.width / 2)) / innerWidth, -.5, .5), ny = clamp((e.clientY - (r.top + r.height / 2)) / innerHeight, -.5, .5); ry(nx * 16); rx(-ny * 14); gaugeMouse.mx = nx + .5; });
+      $('.calc').addEventListener('pointerleave', () => { rx(0); ry(0); gaugeMouse.mx = .5; });
+    }
+
+    // recensioni: ogni scheda si inclina sotto il mouse
+    $$('.review').forEach(c => {
+      gsap.set(c, { transformPerspective: 700 });
+      const rx = gsap.quickTo(c, 'rotationX', { duration: .6, ease: 'power3' }), ry = gsap.quickTo(c, 'rotationY', { duration: .6, ease: 'power3' });
+      c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); ry(((e.clientX - r.left) / r.width - .5) * 10); rx(-((e.clientY - r.top) / r.height - .5) * 8); });
+      c.addEventListener('pointerleave', () => { rx(0); ry(0); });
+    });
   }
 
   addEventListener('load', () => ScrollTrigger.refresh());
