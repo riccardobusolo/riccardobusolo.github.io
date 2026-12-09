@@ -290,7 +290,7 @@
     const rows = $$('li', list);
     let lastX = -1, lastY = -1, inside = false, active = null, y = 0, ty = 0, vy = 0, shown = false;
     new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { $$('img', frame).forEach(i => { i.loading = 'eager'; }); o.disconnect(); } }, { rootMargin: '900px 0px' }).observe(board);
-    const laneX = () => { const a = rows[0].getBoundingClientRect(), c = rows[6] ? rows[6].getBoundingClientRect() : a, br = board.getBoundingClientRect(); return (a.right + c.left) / 2 - br.left; };
+    const laneX = () => { const a = rows[0].getBoundingClientRect(), c = rows[Math.ceil(rows.length / 2)].getBoundingClientRect(), br = board.getBoundingClientRect(); return (a.right + c.left) / 2 - br.left; };
     const setActive = li => {
       if (li === active) return;
       active = li;
