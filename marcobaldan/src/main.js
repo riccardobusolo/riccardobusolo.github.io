@@ -8,7 +8,7 @@
     // con dott.marco.baldan@gmail.com e incollala qui. Vuota = modalità di prova (apre l'app di posta).
     web3formsKey: '',
     email: 'dott.marco.baldan@gmail.com',
-    mapsEmbed: 'https://www.google.com/maps?q=Via%20Torino%201B%2C%2035142%20Padova&z=16&output=embed'
+    studio: [45.3984187, 11.8620441]
   };
 
   const doc = document.documentElement;
@@ -80,6 +80,7 @@
   });
 
   let darkCount = 0;
+  ScrollTrigger.create({ trigger: '.dive', start: 'bottom 36px', onEnter: () => nav.classList.remove('is-dark-hero'), onLeaveBack: () => nav.classList.add('is-dark-hero') });
   ['.dive', '.contact'].forEach(sel => ScrollTrigger.create({ trigger: sel, start: 'top 36px', end: 'bottom 36px', onToggle: s => { darkCount += s.isActive ? 1 : -1; nav.classList.toggle('is-dark', darkCount > 0); } }));
   ScrollTrigger.create({ trigger: '.contact', start: 'top 85%', end: 'bottom top', onToggle: s => $('.fab').classList.toggle('is-away', s.isActive) });
 
@@ -145,11 +146,14 @@
     let w = 0, h = 0, dpr = 1, visible = true, t = Math.random() * 100;
     const resize = () => {
       dpr = Math.min(devicePixelRatio || 1, 1.75);
-      w = canvas.clientWidth; h = canvas.clientHeight;
-      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+      const nw = canvas.clientWidth, nh = canvas.clientHeight;
+      const W = Math.round(nw * dpr), H = Math.round(nh * dpr);
+      w = nw; h = nh;
+      if (canvas.width === W && canvas.height === H) return;
+      canvas.width = W; canvas.height = H;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const v = visible; visible = true; draw(0); visible = v;
     };
-    resize();
     new ResizeObserver(resize).observe(canvas);
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { rootMargin: '100px' }).observe(canvas);
     const draw = (dt = 0) => {
@@ -178,6 +182,7 @@
         ctx.globalAlpha = 1;
       });
     };
+    resize();
     return { draw, resize };
   }
 
@@ -213,8 +218,10 @@
   const mm = gsap.matchMedia();
   if (!reduce) {
     mm.add('(min-width: 901px)', () => {
-      const tl = gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: '+=95%', pin: true, scrub: .6, anticipatePin: 1 } });
-      tl.to(waveState, { level: 1, ease: 'power2.in', duration: 1 }, 0)
+      const tl = gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: '+=70%', pin: true, scrub: .6, anticipatePin: 1,
+        onUpdate: s => nav.classList.toggle('is-dark-hero', s.progress > .62) , onLeave: () => nav.classList.add('is-dark-hero'), onEnterBack: () => {} } });
+      tl.to(waveState, { level: 1, ease: 'power1.in', duration: 1 }, 0)
+        .fromTo('.hero__veil', { opacity: 0 }, { opacity: 1, ease: 'none', duration: .14 }, .86)
         .to('.hero__text', { y: -120, opacity: 0, ease: 'power1.in', duration: .65 }, .1)
         .to('.hero__portrait', { y: -70, scale: .94, ease: 'none', duration: .9 }, 0)
         .to('.hero__arch img', { yPercent: -6, ease: 'none', duration: 1 }, 0)
@@ -241,7 +248,7 @@
     q.innerHTML = `<span class="sr-only">${text}</span><span aria-hidden="true">` + text.split(/\s+/).map(w => `<span class="w">${w}</span>`).join(' ') + '</span>';
     if (!reduce) {
       const ws = $$('.w', q);
-      gsap.to(ws, { opacity: 1, stagger: .5, ease: 'none', scrollTrigger: { trigger: '.dive__quote', start: 'top 96%', end: 'bottom 45%', scrub: .5 } });
+      gsap.to(ws, { opacity: 1, stagger: .5, ease: 'none', scrollTrigger: { trigger: '.dive__quote', start: 'top bottom', end: 'bottom 55%', scrub: .5 } });
       gsap.fromTo('.dive__bg', { yPercent: -8 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: '.dive', start: 'top bottom', end: 'bottom top', scrub: true } });
       gsap.fromTo('.dive__shore', { yPercent: 30 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: '.dive__shore', start: 'top bottom', end: 'bottom bottom', scrub: true } });
     }
@@ -454,12 +461,28 @@
   });
   $$('input,select', cf).forEach(f => f.addEventListener('input', () => f.closest('.ff,.check')?.classList.remove('is-error')));
 
-  /* ---------- mappa su richiesta ---------- */
-  $('.map__btn').addEventListener('click', () => {
-    const m = $('#map');
-    const f = document.createElement('iframe');
-    f.src = CONFIG.mapsEmbed; f.title = 'Mappa: Via Torino 1B, Padova'; f.loading = 'lazy'; f.referrerPolicy = 'no-referrer-when-downgrade';
-    m.innerHTML = ''; m.appendChild(f);
+  /* ---------- mappa su richiesta (OpenStreetMap + Leaflet, zoom con la rotellina) ---------- */
+  const loadAsset = (tag, attrs) => new Promise((res, rej) => { const el = document.createElement(tag); Object.assign(el, attrs); el.onload = res; el.onerror = rej; document.head.appendChild(el); });
+  $('.map__btn').addEventListener('click', async () => {
+    const m = $('#map'), btn = $('.map__btn');
+    btn.disabled = true; btn.textContent = 'Carico la mappa…';
+    try {
+      if (!window.L) {
+        await loadAsset('link', { rel: 'stylesheet', href: 'assets/vendor/leaflet/leaflet.css' });
+        await loadAsset('script', { src: 'assets/vendor/leaflet/leaflet.js' });
+      }
+      m.innerHTML = '<div class="map__canvas" data-lenis-prevent></div>';
+      m.classList.add('is-live');
+      const pos = CONFIG.studio;
+      const map = L.map($('.map__canvas', m), { center: pos, zoom: 16, scrollWheelZoom: true, zoomControl: true, attributionControl: true });
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' }).addTo(map);
+      const icon = L.divIcon({ className: 'mb-pin', html: '<span></span>', iconSize: [34, 34], iconAnchor: [17, 34], popupAnchor: [0, -30] });
+      L.marker(pos, { icon, title: 'Studio Dr. Marco Baldan' }).addTo(map)
+        .bindPopup('<strong>Dr. Marco Baldan</strong><br>Via Torino, 1B, 35142 Padova<br><a href="https://www.google.com/maps/dir/?api=1&destination=Via%20Torino%201B%2C%2035142%20Padova" target="_blank" rel="noopener">Indicazioni stradali</a>').openPopup();
+      setTimeout(() => map.invalidateSize(), 200);
+    } catch {
+      btn.disabled = false; btn.textContent = 'Riprova a caricare la mappa';
+    }
   });
 
   /* ---------- contatti: onda che sale ---------- */

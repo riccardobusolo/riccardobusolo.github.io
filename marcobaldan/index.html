@@ -58,6 +58,8 @@
         "addressRegion": "PD",
         "addressCountry": "IT"
       },
+      "geo": {"@type": "GeoCoordinates", "latitude": 45.3984187, "longitude": 11.8620441},
+      "hasMap": "https://www.google.com/maps/place/Via+Torino,+1B,+35142+Padova+PD",
       "areaServed": [{"@type": "City", "name": "Padova"}],
       "founder": {"@id": "https://riccardobusolo.com/marcobaldan/#persona"}
     },
@@ -189,6 +191,7 @@
 
     <a class="hero__scroll" href="#manifesto" aria-label="Scorri alla sezione successiva"><span></span></a>
   </div>
+  <div class="hero__veil" aria-hidden="true"></div>
   <canvas class="waves" aria-hidden="true"></canvas>
 </section>
 
@@ -472,7 +475,7 @@
           </svg>
           <span class="map__pin" aria-hidden="true"></span>
           <button class="map__btn" type="button">Mostra la mappa</button>
-          <p class="map__note">La mappa è di Google Maps e si carica solo se la apri.</p>
+          <p class="map__note">Mappa OpenStreetMap: si carica solo se la apri.</p>
         </div>
       </div>
     </div>
