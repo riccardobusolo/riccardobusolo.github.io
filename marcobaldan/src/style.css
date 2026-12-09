@@ -457,3 +457,12 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border:0;border-radiu
 .map .leaflet-control-attribution{font-size:10px}
 .mb-pin span{position:absolute;left:5px;top:0;width:24px;height:24px;border-radius:50% 50% 50% 0;background:var(--pool);transform:rotate(-45deg);box-shadow:0 6px 14px rgba(19,35,63,.35)}
 .mb-pin span::after{content:"";position:absolute;inset:7px;border-radius:50%;background:#fff}
+
+/* ---------- navbar sticky in vetro smerigliato ---------- */
+.nav{background:rgba(255,255,255,.42);-webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7);box-shadow:0 1px 0 rgba(34,50,104,.08),0 10px 30px -20px rgba(19,35,63,.35)}
+.nav.is-solid{background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(22px) saturate(1.8);backdrop-filter:blur(22px) saturate(1.8);box-shadow:0 1px 0 rgba(34,50,104,.1),0 12px 34px -22px rgba(19,35,63,.45)}
+.nav.is-dark,.nav.is-dark-hero{background:rgba(19,35,63,.38);box-shadow:0 1px 0 rgba(255,255,255,.08),0 12px 34px -22px rgba(0,0,0,.6)}
+.nav.is-dark.is-solid,.nav.is-dark-hero.is-solid{background:rgba(19,35,63,.55)}
+.nav.is-dark .nav__brand,.nav.is-dark .nav__logo,.nav.is-dark .nav__links a{color:#fff}
+.nav.is-hidden{transform:none}
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.nav{background:rgba(255,255,255,.95)}.nav.is-dark,.nav.is-dark-hero{background:rgba(19,35,63,.95)}}

@@ -65,8 +65,6 @@
   let lastY = 0;
   const onScroll = y => {
     nav.classList.toggle('is-solid', y > 40);
-    const down = y > lastY && y > 500;
-    nav.classList.toggle('is-hidden', down && !doc.classList.contains('menu-open'));
     lastY = y;
     $('.fab').classList.toggle('is-on', y > innerHeight * .9);
   };
@@ -79,10 +77,18 @@
     ScrollTrigger.create({ trigger: sec, start: 'top 55%', end: 'bottom 55%', onToggle: s => a.classList.toggle('is-active', s.isActive) });
   });
 
-  let darkCount = 0;
-  ScrollTrigger.create({ trigger: '.dive', start: 'bottom 36px', onEnter: () => nav.classList.remove('is-dark-hero'), onLeaveBack: () => nav.classList.add('is-dark-hero') });
-  ['.dive', '.contact'].forEach(sel => ScrollTrigger.create({ trigger: sel, start: 'top 36px', end: 'bottom 36px', onToggle: s => { darkCount += s.isActive ? 1 : -1; nav.classList.toggle('is-dark', darkCount > 0); } }));
   ScrollTrigger.create({ trigger: '.contact', start: 'top 85%', end: 'bottom top', onToggle: s => $('.fab').classList.toggle('is-away', s.isActive) });
+
+  const darkEls = ['.dive', '.contact'].map(s => $(s)).filter(Boolean);
+  const heroEl = $('.hero');
+  const navTone = () => {
+    const y = nav.offsetHeight / 2;
+    const overDark = darkEls.some(el => { const r = el.getBoundingClientRect(); return r.top <= y && r.bottom > y; });
+    const hr = heroEl.getBoundingClientRect();
+    const overTide = hr.top <= y && hr.bottom > y && waveState.level > .62;
+    nav.classList.toggle('is-dark', overDark || overTide);
+  };
+  gsap.ticker.add(navTone);
 
   /* ---------- menu mobile ---------- */
   const burger = $('.nav__burger'), menu = $('#menu');
@@ -218,8 +224,7 @@
   const mm = gsap.matchMedia();
   if (!reduce) {
     mm.add('(min-width: 901px)', () => {
-      const tl = gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: '+=70%', pin: true, scrub: .6, anticipatePin: 1,
-        onUpdate: s => nav.classList.toggle('is-dark-hero', s.progress > .62) , onLeave: () => nav.classList.add('is-dark-hero'), onEnterBack: () => {} } });
+      const tl = gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: '+=70%', pin: true, scrub: .6, anticipatePin: 1, } });
       tl.to(waveState, { level: 1, ease: 'power1.in', duration: 1 }, 0)
         .fromTo('.hero__veil', { opacity: 0 }, { opacity: 1, ease: 'none', duration: .14 }, .86)
         .to('.hero__text', { y: -120, opacity: 0, ease: 'power1.in', duration: .65 }, .1)
