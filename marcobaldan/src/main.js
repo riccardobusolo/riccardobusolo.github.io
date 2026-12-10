@@ -319,15 +319,33 @@
   }
 
   /* ---------- percorso ---------- */
+  // linea e goccia guidate dallo stesso progresso: la linea è rivelata da un clip fino alla x della goccia
   const draw = $('.journey__draw');
   if (draw) {
-    const len = draw.getTotalLength();
-    const stepsEls = $$('.step');
+    const stepsEls = $$('.step'), svg = $('.journey__line'), body = $('.journey__body'), drop = $('.journey__drop');
+    const clip = $('#journey-clip rect'), L = draw.getTotalLength();
     const setSteps = p => stepsEls.forEach((s, i) => s.classList.toggle('is-on', p >= (i + .35) / stepsEls.length));
-    draw.style.strokeDasharray = len; draw.style.strokeDashoffset = reduce ? 0 : len;
-    if (reduce) setSteps(1);
-    else gsap.to(draw, { strokeDashoffset: 0, ease: 'none', scrollTrigger: { trigger: '.journey__body', start: 'top 80%', end: 'bottom 55%', scrub: .6, onUpdate: s => setSteps(s.progress) } });
+    const render = p => {
+      const pt = draw.getPointAtLength(L * p);
+      clip.setAttribute('width', p >= 1 ? 1200 : pt.x + 50);
+      if (drop && svg.getClientRects().length) {
+        const r = svg.getBoundingClientRect(), bb = body.getBoundingClientRect();
+        drop.style.transform = `translate3d(${r.left - bb.left + pt.x / 1000 * r.width}px,${r.top - bb.top + pt.y / 120 * r.height}px,0)`;
+      }
+      setSteps(p);
+    };
+    if (reduce) render(1);
+    else {
+      const J = { p: 0, t: 0 };
+      ScrollTrigger.create({ trigger: body, start: 'top 80%', end: 'bottom 55%', onUpdate: s => { J.t = s.progress; }, onRefresh: s => { J.t = s.progress; } });
+      render(0);
+      gsap.ticker.add(() => {
+        if (Math.abs(J.t - J.p) < .0005) { if (J.p !== J.t) { J.p = J.t; render(J.p); } return; }
+        J.p += (J.t - J.p) * .14; render(J.p);
+      });
+    }
   }
+
 
   /* ---------- calcolatore ---------- */
   const form = $('#calcForm');
@@ -498,18 +516,6 @@
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); queue.push(e.target); if (!qt) qt = requestAnimationFrame(flush); } }), { rootMargin: '0px 0px -6% 0px' });
     $$(entr).forEach(el => io.observe(el));
 
-    // goccia che percorre la linea del percorso
-    const drop = $('.journey__drop'), path = $('.journey__draw'), svg = $('.journey__line');
-    if (drop && path) {
-      const L = path.getTotalLength();
-      ScrollTrigger.create({
-        trigger: '.journey__body', start: 'top 80%', end: 'bottom 55%', scrub: .6,
-        onUpdate: s => {
-          const pt = path.getPointAtLength(L * s.progress), r = svg.getBoundingClientRect(), b = $('.journey__body').getBoundingClientRect();
-          drop.style.transform = `translate3d(${r.left - b.left + pt.x / 1000 * r.width}px,${r.top - b.top + pt.y / 120 * r.height}px,0)`;
-        }
-      });
-    }
   }
 
   /* ================= PARALLAX LEGATI AL MOUSE ================= */
