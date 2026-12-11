@@ -15,6 +15,17 @@ h1{font-size:26px;color:#223268;margin:0 0 6px}.lead{margin:0 0 28px;color:#5a6f
 button{font:600 15px system-ui,Arial,sans-serif;background:#223268;color:#fff;border:0;border-radius:999px;padding:13px 24px;cursor:pointer}button:hover{background:#318ed5}
 .ok{color:#0a8a5a;font-weight:600;opacity:0;transition:opacity .3s}.ok.on{opacity:1}
 h2{font-size:17px;color:#223268;margin:0 0 10px}ol{margin:0 0 18px;padding-left:20px;line-height:1.7}.note{font-size:13px;color:#5a6f92}
+.guide{margin-top:44px}.g-title{font-size:22px;color:#223268;margin:0 0 4px}.g-lead{margin:0 0 26px;color:#5a6f92}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.steps>li{display:flex;gap:16px;background:#fff;border-radius:14px;padding:18px 20px;box-shadow:0 10px 30px -22px rgba(34,50,104,.4)}
+.n{flex:0 0 34px;height:34px;border-radius:50%;background:#223268;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.steps h3{margin:5px 0 6px;font-size:16px;color:#223268}.steps p{margin:0 0 8px;line-height:1.6}.steps p:last-child{margin-bottom:0}
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:10px 0 0}
+.dl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.dl a{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid #d9e8f4;border-radius:10px;color:#223268;text-decoration:none;font-size:14px;background:#f2f8fc}
+.dl a:hover{border-color:#318ed5}.dl a.dl__btn{background:#223268;color:#fff;border-color:#223268;font-weight:600;border-radius:999px;padding:10px 18px}
+.hint{font-size:13px;color:#5a6f92}
+.faq{background:#fff;border-radius:14px;padding:14px 20px;margin-top:14px}.faq summary{cursor:pointer;font-weight:600;color:#223268}.faq ul{margin:12px 0 4px;padding-left:18px;line-height:1.65}
 </style></head><body><div class="wrap">
 <h1>Firma email del Dr. Marco Baldan</h1>
 <p class="lead">Anteprima così come la vede chi riceve la mail.</p>
@@ -43,15 +54,51 @@ h2{font-size:17px;color:#223268;margin:0 0 10px}ol{margin:0 0 18px;padding-left:
 <tr><td colspan="2" style="padding:16px 0 0 0"><img src="https://riccardobusolo.com/marcobaldan/firma/onda.png" width="520" height="22" alt="" style="display:block;border:0;width:100%;max-width:520px;height:auto"></td></tr>
 <tr><td colspan="2" style="font-family:Arial,Helvetica,sans-serif;font-size:10.5px;line-height:15px;color:#8a9bb6;padding:8px 0 0 0">Iscritto all'Ordine dei Biologi del Veneto, Friuli Venezia Giulia e Trentino-Alto Adige · n. Tri_A2031</td></tr>
 </table></div></div></div>
-<div class="actions"><button id="copy">Copia la firma</button><span class="ok" id="ok">Copiata. Ora incollala nelle impostazioni della posta.</span></div>
-<h2>Gmail (dal computer)</h2><ol><li>Premi «Copia la firma».</li><li>Gmail → ingranaggio → Visualizza tutte le impostazioni → Generali → Firma → Crea nuova → incolla nel riquadro (Ctrl+V).</li>
-<li>Ora le immagini vanno caricate dentro Gmail, così non dipendono da nessun sito. Scarica le tre immagini: <a href="immagini-gmail.zip" download>immagini-gmail.zip</a> (apri lo zip).</li>
-<li>Nella firma incollata clicca la <b>foto</b>, premi Canc per eliminarla e, con il cursore nello stesso punto, clicca l'icona «Inserisci immagine» → <b>Carica</b> → scegli <i>1-foto.png</i>. Clicca l'immagine inserita e scegli <b>Dimensioni originali</b>.</li>
-<li>Fai lo stesso con il <b>logo MB</b> (<i>2-logo.png</i>) e con l'<b>onda</b> in basso (<i>3-onda.png</i>).</li>
-<li>In «Impostazioni predefinite firma» scegli la nuova firma per le nuove email e per risposte/inoltri, poi <b>Salva modifiche</b> in fondo alla pagina.</li></ol>
-<h2>Outlook</h2><ol><li>Impostazioni → Account → Firme → Nuova firma.</li><li>Incolla e salva, poi impostala come predefinita per i nuovi messaggi e le risposte.</li></ol>
-<h2>Apple Mail</h2><ol><li>Mail → Impostazioni → Firme → +.</li><li>Togli la spunta a «Usa sempre il font predefinito», incolla e chiudi.</li></ol>
-<p class="note">Con Gmail le immagini caricate restano salvate nell'account di Marco. Sul telefono la firma delle app va impostata a parte.</p>
+<section class="guide">
+<h2 class="g-title">Come installarla su Gmail</h2>
+<p class="g-lead">Da fare una volta sola, dal computer (non dal telefono). Servono circa cinque minuti.</p>
+
+<ol class="steps">
+<li><div class="n">1</div><div><h3>Copia la firma</h3><p>Premi il pulsante qui sotto.</p>
+<div class="actions"><button id="copy">Copia la firma</button><span class="ok" id="ok">Copiata!</span></div></div></li>
+
+<li><div class="n">2</div><div><h3>Scarica le tre immagini</h3><p>Le caricherai dentro Gmail, così restano salvate nel tuo account e non dipendono da nessun sito.</p>
+<div class="dl"><a class="dl__btn" href="immagini-gmail.zip" download>Scarica tutte (zip)</a>
+<a href="1-foto.png" download><img src="1-foto.png" width="44" height="44" alt="">1-foto.png</a>
+<a href="2-logo.png" download><img src="2-logo.png" width="41" height="33" alt="">2-logo.png</a>
+<a href="3-onda.png" download><img src="3-onda.png" width="120" height="5" alt="">3-onda.png</a></div>
+<p class="hint">Se scarichi lo zip, aprilo con doppio clic per vedere i tre file.</p></div></li>
+
+<li><div class="n">3</div><div><h3>Apri le impostazioni della firma</h3><p>Su <b>gmail.com</b> clicca l'<b>ingranaggio</b> in alto a destra → <b>Visualizza tutte le impostazioni</b>. Resta nella scheda <b>Generali</b> e scorri fino alla voce <b>Firma</b>.</p></div></li>
+
+<li><div class="n">4</div><div><h3>Crea la firma e incolla</h3><p>Clicca <b>+ Crea nuova</b>, scrivi un nome (per esempio «Studio») e premi <b>Crea</b>. Clicca nel riquadro bianco e premi <b>Ctrl+V</b> (su Mac <b>Cmd+V</b>). Compare tutta la firma.</p></div></li>
+
+<li><div class="n">5</div><div><h3>Sostituisci la foto</h3><p>Nel riquadro clicca sulla <b>foto</b> e premi <b>Canc</b> per eliminarla. Senza spostare il cursore, clicca l'icona <b>Inserisci immagine</b> nella barra sopra il riquadro → scheda <b>Carica</b> → scegli <b>1-foto.png</b>.</p>
+<p>Poi clicca la foto appena inserita: sotto compaiono le misure, scegli <b>Dimensioni originali</b>.</p></div></li>
+
+<li><div class="n">6</div><div><h3>Fai lo stesso con logo e onda</h3><p>Ripeti il passo 5 con il <b>logo MB</b> in alto a destra (file <b>2-logo.png</b>) e con l'<b>onda</b> in basso (file <b>3-onda.png</b>). Ogni volta scegli <b>Dimensioni originali</b>.</p></div></li>
+
+<li><div class="n">7</div><div><h3>Impostala come predefinita</h3><p>Sotto il riquadro, in <b>Impostazioni predefinite firma</b>, scegli la nuova firma sia in <b>Per le nuove email</b> sia in <b>Per risposte/inoltri</b>.</p></div></li>
+
+<li><div class="n">8</div><div><h3>Salva</h3><p>Scorri <b>fino in fondo</b> alla pagina e clicca <b>Salva modifiche</b>. Se ti dimentichi questo passo la firma non viene salvata.</p></div></li>
+
+<li><div class="n">9</div><div><h3>Prova</h3><p>Scrivi una mail nuova: la firma compare da sola in fondo. Mandala a te stesso per controllare che foto, logo e onda si vedano.</p></div></li>
+</ol>
+
+<details class="faq"><summary>Qualcosa non va?</summary>
+<ul>
+<li><b>Dopo aver incollato vedo solo testo:</b> torna al passo 1, premi di nuovo «Copia la firma» e incolla ancora.</li>
+<li><b>Un'immagine è enorme o troppo piccola:</b> cliccala e scegli <b>Dimensioni originali</b>.</li>
+<li><b>Non trovo la scheda «Carica»:</b> chiudi e riapri Gmail in una finestra in incognito di Chrome e riprova da lì.</li>
+<li><b>Dal telefono la firma non c'è:</b> le app di Gmail hanno una firma separata, solo testo. Puoi lasciarla vuota o scrivere solo nome e telefono.</li>
+</ul></details>
+
+<details class="faq"><summary>Uso Outlook o Apple Mail</summary>
+<ul>
+<li><b>Outlook:</b> Impostazioni → Account → Firme → Nuova firma. Incolla dopo aver premuto «Copia la firma», salva e impostala come predefinita.</li>
+<li><b>Apple Mail:</b> Mail → Impostazioni → Firme → +. Togli la spunta a «Usa sempre il font predefinito» e incolla.</li>
+</ul></details>
+</section>
 </div>
 <script>
 document.getElementById('copy').onclick=async()=>{
