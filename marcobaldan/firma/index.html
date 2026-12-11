@@ -26,6 +26,16 @@ h2{font-size:17px;color:#223268;margin:0 0 10px}ol{margin:0 0 18px;padding-left:
 .dl a:hover{border-color:#318ed5}.dl a.dl__btn{background:#223268;color:#fff;border-color:#223268;font-weight:600;border-radius:999px;padding:10px 18px}
 .hint{font-size:13px;color:#5a6f92}
 .faq{background:#fff;border-radius:14px;padding:14px 20px;margin-top:14px}.faq summary{cursor:pointer;font-weight:600;color:#223268}.faq ul{margin:12px 0 4px;padding-left:18px;line-height:1.65}
+.guide{max-width:1180px;margin:44px auto 0;position:relative;left:50%;transform:translateX(-50%);width:calc(100vw - 40px)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.col{background:#e8f2fa;border-radius:20px;padding:18px}
+.col__head{background:#fff;border-radius:14px;padding:18px 20px;margin-bottom:14px}
+.col__title{font-size:19px;color:#223268;margin:8px 0 12px}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:#318ed5;background:#ebf5fc;border-radius:999px;padding:4px 10px}.tag--rec{background:#223268;color:#fff}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:14px}.pc ul{margin:6px 0 0;padding-left:18px;line-height:1.55}
+.pro{color:#0a8a5a}.con{color:#c0392b}
+.col .steps>li{box-shadow:none}
+@media (max-width:860px){.cols,.pc{grid-template-columns:1fr}.guide{width:auto;left:0;transform:none}}
 </style></head><body><div class="wrap">
 <h1>Firma email del Dr. Marco Baldan</h1>
 <p class="lead">Anteprima così come la vede chi riceve la mail.</p>
@@ -56,45 +66,36 @@ h2{font-size:17px;color:#223268;margin:0 0 10px}ol{margin:0 0 18px;padding-left:
 </table></div></div></div>
 <section class="guide">
 <h2 class="g-title">Come installarla su Gmail</h2>
-<p class="g-lead">Da fare una volta sola, dal computer (non dal telefono). Servono circa cinque minuti.</p>
-
-<ol class="steps">
-<li><div class="n">1</div><div><h3>Copia la firma</h3><p>Premi il pulsante qui sotto.</p>
-<div class="actions"><button id="copy">Copia la firma</button><span class="ok" id="ok">Copiata!</span></div></div></li>
-
-<li><div class="n">2</div><div><h3>Scarica le immagini</h3><p>Le caricherai dentro Gmail, così restano salvate nel tuo account e non dipendono da nessun sito.</p>
-<div class="dl"><a class="dl__btn" href="immagini-gmail.zip" download>Scarica tutte (zip)</a>
-<a href="1-foto.png" download><img src="1-foto.png" width="44" height="44" alt="">1-foto.png</a>
-<a href="2-logo.png" download><img src="2-logo.png" width="41" height="33" alt="">2-logo.png</a>
-<a href="3-telefono.png" download><img src="3-telefono.png" width="18" height="18" alt="">3-telefono.png</a>
-<a href="4-email.png" download><img src="4-email.png" width="18" height="18" alt="">4-email.png</a>
-<a href="5-studio.png" download><img src="5-studio.png" width="18" height="18" alt="">5-studio.png</a>
-<a href="6-onda.png" download><img src="6-onda.png" width="120" height="5" alt="">6-onda.png</a></div>
-<p class="hint">Se scarichi lo zip, aprilo con doppio clic per vedere i sei file.</p></div></li>
-
-<li><div class="n">3</div><div><h3>Apri le impostazioni della firma</h3><p>Apri <b>gmail.com</b> nel browser, clicca l'<b>ingranaggio</b> (Impostazioni) in alto a destra e poi <b>Visualizza tutte le impostazioni</b>. Resta nella prima scheda, <b>Generali</b>, e scorri verso il basso fino alla voce <b>Firma</b>.</p></div></li>
-
-<li><div class="n">4</div><div><h3>Crea la firma e incolla</h3><p>Clicca <b>+ Crea nuova</b>, scrivi un nome (per esempio «Studio») e premi <b>Crea</b>. Clicca nel riquadro della firma che compare a destra e premi <b>Ctrl+V</b> (su Mac <b>Cmd+V</b>). Compare tutta la firma, con foto, logo, icone e onda.</p></div></li>
-
-<li><div class="n">5</div><div><h3>Sostituisci la foto</h3><p>Nel riquadro clicca sulla <b>foto</b> e premi <b>Canc</b> (su Mac il tasto <b>⌫</b>) per eliminarla. Senza cliccare altrove, così il cursore resta in quel punto, clicca l'icona <b>Inserisci immagine</b> (il disegno di una foto) nella barra degli strumenti del riquadro, apri la scheda <b>Carica</b> e scegli il file <b>1-foto.png</b>.</p>
-<p>Poi clicca sulla foto appena inserita: compaiono le opzioni di dimensione, scegli <b>Dimensioni originali</b>. I file sono già alla misura giusta.</p></div></li>
-
-<li><div class="n">6</div><div><h3>Fai lo stesso con le altre immagini</h3><p>Ripeti il passo 5, dall'alto in basso, con: il <b>logo MB</b> in alto a destra (<b>2-logo.png</b>), l'icona del <b>telefono</b> (<b>3-telefono.png</b>), quella della <b>email</b> (<b>4-email.png</b>), quella dello <b>studio</b> (<b>5-studio.png</b>) e l'<b>onda</b> in basso (<b>6-onda.png</b>). Ogni volta scegli <b>Dimensioni originali</b>.</p></div></li>
-
-<li><div class="n">7</div><div><h3>Impostala come predefinita</h3><p>Sotto il riquadro, nelle impostazioni predefinite della firma, ci sono due menu: uno per le <b>nuove email</b> e uno per le <b>risposte e gli inoltri</b>. In entrambi scegli la firma appena creata («Studio»).</p></div></li>
-
-<li><div class="n">8</div><div><h3>Salva</h3><p>Scorri <b>fino in fondo</b> alla pagina e clicca <b>Salva modifiche</b>. Se ti dimentichi questo passo la firma non viene salvata.</p></div></li>
-
-<li><div class="n">9</div><div><h3>Prova</h3><p>Scrivi una mail nuova: la firma compare da sola in fondo. Mandala a te stesso per controllare che tutte le immagini si vedano.</p></div></li>
-</ol>
+<p class="g-lead">Da fare una volta sola, dal computer. Scegli uno dei due metodi: il risultato si vede uguale, cambia dove restano salvate le immagini.</p>
+<div class="cols">
+<div class="col">
+<div class="col__head"><span class="tag">Metodo A</span><h3 class="col__title">Immagini caricate in Gmail</h3>
+<div class="pc"><div><b class="pro">Pro</b><ul><li>Il più veloce: circa 5 minuti.</li><li>Non serve Google Drive.</li><li>Le immagini restano nel tuo account Gmail.</li></ul></div>
+<div><b class="con">Contro</b><ul><li>Con alcuni programmi di posta chi riceve può vedere le immagini come allegati.</li><li>Per cambiare un'immagine va rifatta la sostituzione.</li></ul></div></div></div>
+<ol class="steps"><li><div class="n">1</div><div><h3>Copia la firma</h3><p>Premi il pulsante.</p><div class="actions"><button class="copy">Copia la firma</button><span class="ok">Copiata!</span></div></div></li><li><div class="n">2</div><div><h3>Scarica le immagini</h3><p>Le caricherai dentro Gmail.</p><div class="dl"><a class="dl__btn" href="immagini-gmail.zip" download>Scarica le 6 immagini (zip)</a></div>
+<p class="hint">Apri lo zip con doppio clic: dentro trovi <b>1-foto</b>, <b>2-logo</b>, <b>3-telefono</b>, <b>4-email</b>, <b>5-studio</b> e <b>6-onda</b>, numerate dall'alto in basso come compaiono nella firma.</p></div></li><li><div class="n">3</div><div><h3>Apri le impostazioni della firma</h3><p>Apri <b>gmail.com</b> nel browser, clicca l'<b>ingranaggio</b> (Impostazioni) in alto a destra e poi <b>Visualizza tutte le impostazioni</b>. Resta nella prima scheda, <b>Generali</b>, e scorri fino alla voce <b>Firma</b>.</p></div></li><li><div class="n">4</div><div><h3>Crea la firma e incolla</h3><p>Clicca <b>+ Crea nuova</b>, scrivi un nome (per esempio «Studio») e premi <b>Crea</b>. Clicca nel riquadro della firma e premi <b>Ctrl+V</b> (su Mac <b>Cmd+V</b>). Compare tutta la firma, con foto, logo, icone e onda.</p></div></li><li><div class="n">5</div><div><h3>Sostituisci le immagini una alla volta</h3><p>Parti dalla <b>foto</b>: cliccala e premi <b>Canc</b> (su Mac <b>⌫</b>) per eliminarla. Senza cliccare altrove, così il cursore resta in quel punto, clicca l'icona <b>Inserisci immagine</b> (il disegno di una foto) nella barra degli strumenti del riquadro, apri la scheda <b>Carica</b> e scegli il file <b>1-foto.png</b>.</p>
+<p>Clicca sull'immagine appena inserita e, tra le opzioni di dimensione, scegli <b>Dimensioni originali</b>: i file sono già alla misura giusta.</p>
+<p>Ripeti con il <b>logo MB</b> (2-logo), le icone di <b>telefono</b>, <b>email</b> e <b>studio</b> (3, 4 e 5) e l'<b>onda</b> in basso (6-onda).</p></div></li><li><div class="n">6</div><div><h3>Impostala come predefinita</h3><p>Sotto il riquadro ci sono due menu: uno per le <b>nuove email</b> e uno per le <b>risposte e gli inoltri</b>. In entrambi scegli la firma «Studio».</p></div></li><li><div class="n">7</div><div><h3>Salva</h3><p>Scorri <b>fino in fondo</b> alla pagina e clicca <b>Salva modifiche</b>. Senza questo passo la firma non viene salvata.</p></div></li><li><div class="n">8</div><div><h3>Prova</h3><p>Scrivi una mail nuova: la firma compare da sola in fondo. Mandala a te stesso e a un indirizzo di un altro servizio (per esempio Outlook o iCloud) per vedere come arriva.</p></div></li></ol>
+</div>
+<div class="col">
+<div class="col__head"><span class="tag tag--rec">Metodo B · consigliato</span><h3 class="col__title">Immagini nel tuo Google Drive</h3>
+<div class="pc"><div><b class="pro">Pro</b><ul><li>Le immagini sono collegate, non allegate: niente graffette per chi riceve.</li><li>Tutto resta nel tuo account Google.</li></ul></div>
+<div><b class="con">Contro</b><ul><li>Qualche passaggio in più: circa 10 minuti.</li><li>La cartella va condivisa con «chiunque abbia il link» e non va più spostata né cancellata.</li></ul></div></div></div>
+<ol class="steps"><li><div class="n">1</div><div><h3>Copia la firma</h3><p>Premi il pulsante.</p><div class="actions"><button class="copy">Copia la firma</button><span class="ok">Copiata!</span></div></div></li><li><div class="n">2</div><div><h3>Scarica le immagini</h3><p>Le metterai nel tuo Google Drive.</p><div class="dl"><a class="dl__btn" href="immagini-gmail.zip" download>Scarica le 6 immagini (zip)</a></div>
+<p class="hint">Apri lo zip con doppio clic: dentro trovi <b>1-foto</b>, <b>2-logo</b>, <b>3-telefono</b>, <b>4-email</b>, <b>5-studio</b> e <b>6-onda</b>, numerate dall'alto in basso come compaiono nella firma.</p></div></li><li><div class="n">3</div><div><h3>Mettile nel tuo Google Drive</h3><p>Apri <b>drive.google.com</b>, clicca <b>+ Nuovo</b> → <b>Nuova cartella</b>, chiamala «Firma email» e premi <b>Crea</b>. Apri la cartella e trascinaci dentro le 6 immagini.</p><p>Non spostarle né cancellarle in futuro: la firma le prende da lì.</p></div></li><li><div class="n">4</div><div><h3>Condividi la cartella</h3><p>Torna indietro, clicca con il tasto destro sulla cartella «Firma email» → <b>Condividi</b> → <b>Condividi</b>. In <b>Accesso generale</b> cambia «Con limitazioni» in <b>Chiunque abbia il link</b> (ruolo: Visualizzatore) e premi <b>Fine</b>.</p><p>Serve perché chi riceve le tue mail possa vedere le immagini. Nella cartella ci sono solo le immagini della firma.</p></div></li><li><div class="n">5</div><div><h3>Apri le impostazioni della firma</h3><p>Apri <b>gmail.com</b> nel browser, clicca l'<b>ingranaggio</b> (Impostazioni) in alto a destra e poi <b>Visualizza tutte le impostazioni</b>. Resta nella prima scheda, <b>Generali</b>, e scorri fino alla voce <b>Firma</b>.</p></div></li><li><div class="n">6</div><div><h3>Crea la firma e incolla</h3><p>Clicca <b>+ Crea nuova</b>, scrivi un nome (per esempio «Studio») e premi <b>Crea</b>. Clicca nel riquadro della firma e premi <b>Ctrl+V</b> (su Mac <b>Cmd+V</b>). Compare tutta la firma, con foto, logo, icone e onda.</p></div></li><li><div class="n">7</div><div><h3>Sostituisci le immagini una alla volta</h3><p>Parti dalla <b>foto</b>: cliccala e premi <b>Canc</b> (su Mac <b>⌫</b>) per eliminarla. Senza cliccare altrove, così il cursore resta in quel punto, clicca l'icona <b>Inserisci immagine</b> (il disegno di una foto) nella barra degli strumenti del riquadro, apri la scheda <b>Il mio Drive</b>, entra nella cartella «Firma email» e scegli <b>1-foto.png</b>.</p>
+<p>Clicca sull'immagine appena inserita e, tra le opzioni di dimensione, scegli <b>Dimensioni originali</b>: i file sono già alla misura giusta.</p>
+<p>Ripeti con il <b>logo MB</b> (2-logo), le icone di <b>telefono</b>, <b>email</b> e <b>studio</b> (3, 4 e 5) e l'<b>onda</b> in basso (6-onda).</p></div></li><li><div class="n">8</div><div><h3>Impostala come predefinita</h3><p>Sotto il riquadro ci sono due menu: uno per le <b>nuove email</b> e uno per le <b>risposte e gli inoltri</b>. In entrambi scegli la firma «Studio».</p></div></li><li><div class="n">9</div><div><h3>Salva</h3><p>Scorri <b>fino in fondo</b> alla pagina e clicca <b>Salva modifiche</b>. Senza questo passo la firma non viene salvata.</p></div></li><li><div class="n">10</div><div><h3>Prova</h3><p>Scrivi una mail nuova: la firma compare da sola in fondo. Mandala a te stesso e a un indirizzo di un altro servizio (per esempio Outlook o iCloud) per vedere come arriva.</p></div></li></ol>
+</div>
+</div>
 
 <details class="faq"><summary>Qualcosa non va?</summary>
 <ul>
 <li><b>Dopo aver incollato vedo solo testo:</b> torna al passo 1, premi di nuovo «Copia la firma» e incolla ancora.</li>
 <li><b>Un'immagine è enorme o troppo piccola:</b> cliccala e scegli <b>Dimensioni originali</b>.</li>
-<li><b>Non trovo la scheda «Carica» o il caricamento non va:</b> apri Gmail in una finestra in incognito di Chrome, rifai i passi dal 3 in poi e riprova da lì.</li>
-<li><b>Chi riceve vede le immagini come allegati:</b> rifai la firma saltando i passi 5 e 6. Le immagini verranno caricate dal sito invece che da Gmail e non compariranno come allegati.</li>
-<li><b>Gmail dice che la firma è troppo lunga:</b> il limite è di 10.000 caratteri, immagini comprese. Questa firma ne usa meno della metà; se compare l'errore, controlla di non aver incollato la firma due volte.</li>
+<li><b>Non trovo la scheda «Carica» o «Il mio Drive», o il caricamento non va:</b> apri Gmail in una finestra in incognito di Chrome e rifai i passaggi da lì.</li>
+<li><b>Con il metodo B le immagini non si vedono:</b> controlla che la cartella su Drive sia condivisa con «Chiunque abbia il link».</li>
+<li><b>Con il metodo A chi riceve vede le immagini come allegati:</b> passa al metodo B.</li>
+<li><b>Gmail dice che la firma è troppo lunga:</b> il limite è di 10.000 caratteri, immagini comprese. Questa firma ne usa meno della metà: controlla di non averla incollata due volte.</li>
 <li><b>Dal telefono:</b> le app di Gmail usano questa stessa firma, a meno che nell'app non sia attiva una «firma per dispositivi mobili». Se c'è, disattivala nelle impostazioni dell'app.</li>
 </ul></details>
 
@@ -102,16 +103,17 @@ h2{font-size:17px;color:#223268;margin:0 0 10px}ol{margin:0 0 18px;padding-left:
 <ul>
 <li><b>Outlook (nuovo e sul web):</b> Impostazioni → Account → Firme → Nuova firma. Incolla dopo aver premuto «Copia la firma», salva e scegli la firma per i nuovi messaggi e per risposte e inoltri.</li>
 <li><b>Outlook classico per Windows:</b> File → Opzioni → Posta → Firme → Nuova, poi incolla e conferma con OK.</li>
-<li><b>Apple Mail (Mac):</b> Mail → Impostazioni → Firme. Seleziona l'account a sinistra, premi <b>+</b> e incolla. Sotto il riquadro togli la spunta all'opzione che fa usare sempre il font predefinito dei messaggi, altrimenti la firma perde i suoi caratteri.</li>
-<li>Con Outlook e Apple Mail le immagini restano caricate dal sito: non serve sostituirle.</li>
+<li><b>Apple Mail (Mac):</b> Mail → Impostazioni → Firme. Seleziona l'account a sinistra, premi <b>+</b> e incolla. Sotto il riquadro togli la spunta all'opzione che fa usare sempre il font predefinito dei messaggi.</li>
+<li>Con Outlook e Apple Mail basta incollare: le immagini non vanno sostituite.</li>
 </ul></details>
 </section>
 </div>
 <script>
-document.getElementById('copy').onclick=async()=>{
-  const el=document.querySelector('#sig > table'),html=el.outerHTML,ok=document.getElementById('ok');
+const sigEl=()=>document.querySelector('#sig > table');
+document.querySelectorAll('.copy').forEach(btn=>btn.onclick=async()=>{
+  const el=sigEl(),html=el.outerHTML,ok=btn.nextElementSibling;
   try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([el.innerText],{type:'text/plain'})})]);}
   catch(e){const r=document.createRange();r.selectNode(el);const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');s.removeAllRanges();}
   ok.classList.add('on');setTimeout(()=>ok.classList.remove('on'),4000);
-};
+});
 </script></body></html>
